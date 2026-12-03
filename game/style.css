@@ -1,0 +1,50 @@
+/* Anagram Vault — a dark bank-vault look: brass, steel and green felt. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(circle at 50% 20%, #1d3b2a 0%, #0d1f16 55%, #060d09 100%);
+  color: #f3e9c8; min-height: 100vh;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 18px 20px 40px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  border-bottom: 2px solid #c9a227; padding-bottom: 10px; }
+.brand { font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #ffd94d; }
+.hud { display: flex; gap: 14px; font-size: 17px; font-family: 'Courier New', monospace; }
+.hud span { background: #12291b; border: 1px solid #c9a227; border-radius: 8px; padding: 4px 10px; }
+.screen { text-align: center; padding-top: 22px; }
+.hidden { display: none !important; }
+h1 { font-size: 52px; margin: 10px 0 4px; color: #ffd94d; letter-spacing: 3px; text-shadow: 0 3px 0 #7a5c00; }
+.tagline { font-size: 20px; font-style: italic; color: #d8e6c3; }
+.howto { text-align: left; background: rgba(0,0,0,.35); border: 2px solid #c9a227; border-radius: 14px;
+  padding: 14px 24px; margin: 20px auto; max-width: 700px; font-size: 18px; line-height: 1.45; }
+.howto h2 { margin: 4px 0 8px; color: #ffd94d; text-align: center; }
+.howto li { margin: 7px 0; }
+.big-btn { font-size: 24px; font-family: inherit; font-weight: bold; cursor: pointer;
+  background: linear-gradient(#ffd94d, #c9a227); color: #231a00; border: 0; border-radius: 12px; padding: 14px 34px;
+  box-shadow: 0 4px 0 #7a5c00; }
+.big-btn:hover { filter: brightness(1.08); }
+.hint { color: #9db98a; font-size: 15px; }
+.vault-door { font-size: 26px; letter-spacing: 3px; color: #ffd94d; font-weight: bold; }
+.feedback { min-height: 34px; font-size: 22px; margin: 10px 0 2px; color: #ffe98a; }
+.feedback.bad { color: #ff9a8a; }
+.feedback.good { color: #8aff9a; }
+.current-word { font-family: 'Courier New', monospace; font-size: 44px; letter-spacing: 6px; min-height: 56px; color: #fff; }
+.rack { display: flex; justify-content: center; gap: 10px; margin: 12px 0 18px; flex-wrap: wrap; }
+.tile { width: 72px; height: 84px; font-size: 40px; font-weight: bold; font-family: Georgia, serif; cursor: pointer;
+  background: linear-gradient(#fff6d8, #e8cf7a); color: #231a00; border: 2px solid #7a5c00; border-radius: 10px;
+  box-shadow: 0 4px 0 #7a5c00; }
+.tile.used { opacity: .28; box-shadow: none; transform: translateY(3px); }
+.controls { display: flex; justify-content: center; gap: 12px; }
+.ctl-btn { font-size: 19px; font-family: inherit; cursor: pointer; border-radius: 10px; padding: 10px 20px;
+  background: #12291b; color: #f3e9c8; border: 1px solid #c9a227; }
+.ctl-btn.primary { background: linear-gradient(#ffd94d, #c9a227); color: #231a00; font-weight: bold; border: 0; }
+.progress-wrap { height: 16px; background: #000; border: 1px solid #c9a227; border-radius: 8px; margin: 22px auto 4px; max-width: 640px; overflow: hidden; }
+.progress { height: 100%; width: 0%; background: linear-gradient(90deg, #58c472, #ffd94d); transition: width .3s; }
+.found-title { color: #ffd94d; margin: 16px 0 6px; }
+.found { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 34px; }
+.chip { background: #1e4630; border: 1px solid #58c472; color: #c8ffd4; border-radius: 999px; padding: 4px 12px;
+  font-family: 'Courier New', monospace; font-size: 16px; }
+.chip b { color: #ffd94d; }
+.end-stats { font-size: 21px; line-height: 1.6; font-family: 'Courier New', monospace; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
