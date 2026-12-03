@@ -107,6 +107,9 @@ function showEnd() {
     box.appendChild(s);
   }
   render();
+  // On the end screen the HUD shows the final totals, not the last vault.
+  $('hud-score').textContent = `Score ${state.totalScore}`;
+  $('hud-time').textContent = '⏱ 0';
 }
 
 function doSubmit() {
@@ -168,7 +171,7 @@ if (shot === 'play' || shot === 'end') {
     showEnd();
   } else {
     show('play');
-    setFeedback('✔ TRACE banked for +35! Streak ×3 — keep going!', 'good');
+    setFeedback('✔ TRACE banked for +45! Streak ×3 — keep going!', 'good');
     render();
   }
 } else {
