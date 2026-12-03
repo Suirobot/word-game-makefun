@@ -160,11 +160,10 @@ if (shot === 'play' || shot === 'end') {
     // Play a full winning run for the end screen.
     state = createGame();
     for (let v = 0; v < VAULTS.length; v++) {
-      const words = v === 0 ? ['scarlet', 'crate'] : v === 1 ? ['painter', 'pirate'] : ['gardens', 'danger'];
+      const words = v === 0 ? ['scarlet', 'crate'] : v === 1 ? ['painter', 'pirate'] : ['gardens', 'danger', 'grade'];
       for (const w of words) submitWord(state, w);
       secondsLeft = 0;
-      if (v < VAULTS.length - 1) settleVault(state);
-      else { state.score >= currentVault(state).target; settleVault(state); }
+      settleVault(state);
     }
     showEnd();
   } else {
